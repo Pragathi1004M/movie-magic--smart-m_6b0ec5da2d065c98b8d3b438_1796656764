@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MovieMagic - Confirmation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<section class="movies">
+    <h1>🎉 Booking Successful!</h1>
+    <h2>Your Movie Ticket Details</h2>
+
+    <p>Booking ID: {{ booking_id }}</p>
+    <p>Movie: {{ movie }}</p>
+    <p>Show Time: {{ showtime }}</p>
+    <p>Selected Seats: {{ seats | join(', ') }}</p>
+
+    <h2>Total Amount: ₹{{ total }}</h2>
+
+    <a href="/" class="btn">Back to Home</a>
+</section>
+
+</body>
+</html>

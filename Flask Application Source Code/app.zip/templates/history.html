@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieMagic - Booking History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<section class="movies">
+    <h1>🎬 My Booking History</h1>
+
+    <h3>Welcome, {{ session.get('name', 'User') }}!</h3>
+
+    {% if bookings %}
+        {% for booking in bookings %}
+            <div class="movie-card">
+                <h3>{{ booking['movie'] }}</h3>
+                <p>Booking ID: {{ booking['id'] }}</p>
+                <p>Showtime: {{ booking['showtime'] }}</p>
+                <p>Seat: {{ booking['seat'] }}</p>
+                <p>Amount: ₹{{ booking['price'] }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>You have not booked any tickets yet.</p>
+    {% endif %}
+
+    <br>
+    <a href="/" class="btn">Home</a>
+    <a href="/logout" class="btn">Logout</a>
+
+</section>
+
+</body>
+</html>

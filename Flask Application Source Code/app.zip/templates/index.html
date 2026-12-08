@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieMagic - Book Tickets</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>🎬 MovieMagic</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="#movies">Movies</a>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Welcome to MovieMagic</h1>
+    <h2>Your Ultimate Movie Ticket Booking Platform</h2>
+    <p>Discover movies and book your favourite seats easily.</p>
+    <a href="#movies" class="btn">Explore Movies</a>
+</section>
+
+<section class="movies" id="movies">
+    <h2>Now Showing</h2>
+    <p class="subtitle">Choose your favourite movie</p>
+
+    <input type="text" id="movieSearch"
+           placeholder="Search movies..."
+           onkeyup="searchMovies()">
+
+    <div class="movie-container">
+
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg" alt="Dune">
+            <h3>Dune</h3>
+            <p>Sci-Fi | Adventure</p>
+            <a href="/booking?movie=Dune" class="btn">Book Now</a>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/ptpr0kGAckfQkJeJIt8st5dglvd.jpg" alt="Oppenheimer">
+            <h3>Oppenheimer</h3>
+            <p>Drama | History</p>
+            <a href="/booking?movie=Oppenheimer" class="btn">Book Now</a>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg" alt="Deadpool and Wolverine">
+            <h3>Deadpool & Wolverine</h3>
+            <p>Action | Comedy</p>
+            <a href="/booking?movie=Deadpool" class="btn">Book Now</a>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg" alt="Shawshank Redemption">
+            <h3>The Shawshank Redemption</h3>
+            <p>Drama</p>
+            <a href="/booking?movie=Shawshank" class="btn">Book Now</a>
+        </div>
+
+    </div>
+</section>
+
+<section class="about">
+    <h2>Why Choose MovieMagic?</h2>
+    <p>Easy movie search and convenient ticket booking.</p>
+</section>
+
+<footer>
+    <p>© 2026 MovieMagic. All Rights Reserved.</p>
+    <p>Your Movie, Your Magic!</p>
+</footer>
+
+<script>
+function searchMovies() {
+    let search = document.getElementById("movieSearch").value.toLowerCase();
+    let cards = document.querySelectorAll(".movie-card");
+
+    cards.forEach(card => {
+        let name = card.querySelector("h3").textContent.toLowerCase();
+        card.style.display = name.includes(search) ? "block" : "none";
+    });
+}
+</script>
+
+</body>
+</html>

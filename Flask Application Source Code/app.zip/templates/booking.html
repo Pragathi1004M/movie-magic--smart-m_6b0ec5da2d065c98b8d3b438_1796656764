@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieMagic - Seat Booking</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .seat-container {
+            margin: 25px auto;
+            max-width: 550px;
+        }
+
+        .seat-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px;
+        }
+
+        .seat {
+            padding: 12px;
+            border-radius: 8px;
+            background: #20a45b;
+            color: white;
+            cursor: pointer;
+        }
+
+        .seat input {
+            accent-color: white;
+        }
+
+        .seat.booked {
+            background: #e53935;
+            cursor: not-allowed;
+        }
+
+        .screen {
+            background: white;
+            color: black;
+            padding: 10px;
+            margin: 25px auto;
+            max-width: 350px;
+            border-radius: 5px;
+        }
+
+        select {
+            padding: 10px;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎬 MovieMagic</h1>
+    <nav><a href="/">Home</a></nav>
+</header>
+
+<section class="movies">
+
+    <h1>Book Your Tickets</h1>
+    <h2>{{ movie }}</h2>
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    <h3>Select Showtime</h3>
+
+    <form method="GET" action="/booking">
+        <input type="hidden" name="movie" value="{{ movie }}">
+
+        <select name="showtime"
+                onchange="this.form.submit()" required>
+
+            <option value="">Choose Showtime</option>
+
+            {% for time in ['10:00 AM', '1:00 PM', '4:00 PM', '7:00 PM'] %}
+                <option value="{{ time }}"
+                    {% if showtime == time %}selected{% endif %}>
+                    {{ time }}
+                </option>
+            {% endfor %}
+
+        </select>
+    </form>
+
+    {% if showtime %}
+
+        <h3>Select Your Seats</h3>
+
+        <div class="screen">SCREEN THIS WAY</div>
+
+        <form method="POST" action="/booking">
+
+            <input type="hidden" name="movie" value="{{ movie }}">
+            <input type="hidden" name="showtime" value="{{ showtime }}">
+
+            <div class="seat-container">
+
+                {% for row in ['A', 'B', 'C', 'D'] %}
+                    <div class="seat-row">
+
+                        {% for number in range(1, 6) %}
+                            {% set seat = row ~ number %}
+
+                            <label class="seat {% if seat in booked_seats %}booked{% endif %}">
+
+                                <input type="checkbox"
+                                       name="seats"
+                                       value="{{ seat }}"
+                                       {% if seat in booked_seats %}disabled{% endif %}>
+
+                                {{ seat }}
+
+                            </label>
+
+                        {% endfor %}
+
+                    </div>
+                {% endfor %}
+
+            </div>
+
+            <p>🟢 Available Seats</p>
+            <p>🔴 Already Booked Seats</p>
+
+            <h3>Ticket Price: ₹150 per seat</h3>
+
+            <button type="submit" class="btn">
+                Confirm Booking
+            </button>
+
+        </form>
+
+    {% else %}
+        <p>Please select a showtime to view available seats.</p>
+    {% endif %}
+
+</section>
+
+</body>
+</html>
